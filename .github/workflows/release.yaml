@@ -33,8 +33,7 @@ jobs:
     - name: Create Release
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        TAG: ${{ github.event.inputs.tag }}
       run: |
         declare -a files
         files+=("build/OSK.Toggle.zip")
-        gh release create -d -t "OSK Toggle $TAG" "$output_tag" "${files[@]}" -F build/hashes.txt --target master
+        gh release create -d -t "OSK Toggle $TAG" "$TAG" "${files[@]}" -F build/hashes.txt --target master
