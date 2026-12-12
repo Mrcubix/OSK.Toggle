@@ -4,10 +4,22 @@ on:
   push:
     branches:
       - master
+    paths-ignore:
+      - .vscode/**
+      - docs/**
+      - .gitignore
+      - LICENSE
+      - README.md
 
   pull_request:
     branches:
       - master
+    paths-ignore:
+      - .vscode/**
+      - docs/**
+      - .gitignore
+      - LICENSE
+      - README.md
 
   workflow_dispatch:
 
