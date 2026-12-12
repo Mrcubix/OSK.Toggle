@@ -58,7 +58,21 @@ public class OSKCOMStub : IDisposable
     #endregion
 
     public void Toggle()
-        => _tipInvocation?.Toggle(NativeMethods.GetDesktopWindow());
+    {
+        try
+        {
+            if (InitializeCOMObjects())
+                _tipInvocation?.Toggle(NativeMethods.GetDesktopWindow());
+        }
+        catch (Exception ex)
+        {
+            Log.Write(
+                GROUP, 
+                "An exception occured while attempting to toggle the On Screen Keyboard :\n\n" +
+                ex.Message
+            );
+        }
+    }
 
     #region COM Stuff
 
@@ -69,7 +83,7 @@ public class OSKCOMStub : IDisposable
             var processes = Process.GetProcessesByName("TabTip");
 
             if (processes.Length == 0)
-                return Process.Start("tabtip.exe");
+                return Process.Start("TabTip.exe");
             else if (processes.Length == 1)
                 return processes[0];
             else
@@ -84,13 +98,6 @@ public class OSKCOMStub : IDisposable
         {
             return null;
         }
-    }
-
-    [ComImport, Guid("37c994e7-432b-4834-a2f7-dce1f13b834b")]
-    [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface ITipInvocation
-    {
-        void Toggle(IntPtr hwnd);
     }
 
     #endregion
