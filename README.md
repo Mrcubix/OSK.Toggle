@@ -9,4 +9,4 @@ An OpenTabletDriver Binding that allows Windows users to show & hide the Windows
 3. Click on Apply,
 4. Apply or Save your settings, and try using the Binding.
 
-[Advanced_Binding_Editor_Type](docs/images/Advanced_Binding_Editor_Type.png)
+![Advanced_Binding_Editor_Type](docs/images/Advanced_Binding_Editor_Type.png)
