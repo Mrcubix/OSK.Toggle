@@ -36,4 +36,4 @@ jobs:
       run: |
         declare -a files
         files+=("build/OSK.Toggle.zip")
-        gh release create -d -t "OSK Toggle $TAG" "$TAG" "${files[@]}" -F build/hashes.txt --target master
+        gh release create -d -t "On Screen Keyboard Toggle $TAG" "$TAG" "${files[@]}" -F build/hashes.txt --target master
