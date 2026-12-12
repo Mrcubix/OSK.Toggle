@@ -33,6 +33,7 @@ jobs:
     - name: Create Release
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        TAG: ${{ github.event.inputs.tag }}
       run: |
         declare -a files
         files+=("build/OSK.Toggle.zip")
