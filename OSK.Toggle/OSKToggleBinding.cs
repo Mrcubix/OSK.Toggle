@@ -8,7 +8,7 @@ namespace OSK.Toggle;
 [PluginName("On Screen Keyboard Toggle"), SupportedPlatform(PluginPlatform.Windows)]
 public class OSKToggleBinding : IStateBinding, IDisposable
 {
-    private readonly OSKCOMStub _stub = new();
+    private static readonly OSKCOMStub _stub = new();
 
     public void Press(TabletReference tablet, IDeviceReport report)
         => _stub.Toggle();
